@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد جودي 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* الأساسيات */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+            background-color: #000;
+            color: #fff;
+            user-select: none;
+        }
+
+        .stage {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 1s;
+            z-index: 10;
+        }
+
+        .active {
+            display: flex;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- المرحلة 1: الغموض --- */
+        #stage1 { background: #111; }
+        .switch-btn {
+            padding: 20px 40px;
+            font-size: 2em;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ffd700;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(255, 215, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        /* --- المرحلة 2: الانفجار --- */
+        #stage2 { 
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #d63384;
+        }
+        .big-text {
+            font-size: 4em;
+            font-weight: 900;
+            text-shadow: 3px 3px 0px #fff, 6px 6px 0px rgba(0,0,0,0.1);
+            transform: scale(0);
+            animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.5s;
+        }
+        @keyframes popUp { to { transform: scale(1); } }
+        
+        .sub-text { font-size: 1.5em; margin-top: 20px; opacity: 0; animation: slideUp 1s forwards 1.5s; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* --- المرحلة 3: الدكتورة --- */
+        #stage3 { 
+            background: radial-gradient(circle, #0d47a1, #000000); 
+            color: #fff;
+        }
+        .doctor-icon { font-size: 5em; margin-bottom: 20px; animation: bounce 2s infinite; }
+        .typewriter {
+            font-size: 2em;
+            color: #4fc3f7;
+            border-right: 2px solid #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3s steps(30, end) forwards, blink .75s step-end infinite;
+        }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: #fff; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        /* --- المرحلة 4: الحفلة والرقص --- */
+        #stage4 { 
+            background: linear-gradient(to bottom, #222, #4a148c); 
+            overflow: hidden; 
+        }
+
+        /* --- رسمة القطة بالـ CSS --- */
+        .cat-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin-bottom: 30px;
+            animation: catBob 0.6s infinite alternate ease-in-out;
+        }
+        .cat-head {
+            width: 100%;
+            height: 100%;
+            background: #FFD700; /* لون القطة */
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .ear {
+            position: absolute;
+            top: -20px;
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 40px solid #FFD700;
+        }
+        .ear.left { left: 10px; transform: rotate(-20deg); }
+        .ear.right { right: 10px; transform: rotate(20deg); }
+        .eye {
+            position: absolute;
+            top: 50px;
+            width: 25px;
+            height: 25px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .eye::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+        }
+        .eye.left { left: 35px; }
+        .eye.right { right: 35px; }
+        .mouth {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 15px;
+            border-bottom: 3px solid #000;
+            border-radius: 0 0 15px 15px;
+        }
+        /* رقصة القطة */
+        @keyframes catBob {
+            from { transform: translateY(0) rotate(-3deg); }
+            to { transform: translateY(-20px) rotate(3deg) scale(1.05); }
+        }
+
+        /* العناصر الراقصة في الخلفية */
+        .dancer-emoji {
+            position: absolute;
+            bottom: -100px;
+            font-size: 3em;
+            animation: danceUp 5s linear infinite;
+            z-index: 5;
+            opacity: 0.8;
+        }
+        @keyframes danceUp {
+            0% { bottom: -100px; transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(30px) rotate(15deg); }
+            50% { transform: translateX(-30px) rotate(-15deg); }
+            75% { transform: translateX(30px) rotate(5deg); }
+            100% { bottom: 110%; transform: translateX(0) rotate(20deg); }
+        }
+
+        /* زر التالي */
+        .next-btn {
+            margin-top: 40px;
+            padding: 10px 30px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid #fff;
+            color: #fff;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 100;
+            transition: 0.3s;
+        }
+        .next-btn:hover { background: #fff; color: #000; }
+
+        /* كانفاس للكونفيتي */
+        #confetti-canvas { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none; z-index: 1; }
+
+    </style>
+</head>
+<body>
+
+    <audio id="birthday-song" loop>
+        <source src="data:audio/mpeg;base64,//uQxAAAAAAAAAAAAAABYaW5nAAAADwAAAA4AAA9gAA8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8AAAAACExBTUUzLjEwMAH0AAAAJgAAABQAACwYAgUDAAAAAAAAAAAAAAAARlVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVFRVVF//uQxAoAA7kC03sMAAAh6DqPYaAAGaEJDfQ8AAAAJASG+h4AAAD/0gACAAEAAgADAAQABQAGAAcACAIJAAoACwAMAA0ADgAPABAAEQASABMAFAAVABYAFwAYABkAGgAbABwAHQAeAB8AIAAhACIAIwAkACUAJgAnACgAKQAqACsALAAtAC4ALwAwADEAMgAzADQANQA2ADcAOAA5ADoAOwA8AD0APgA/AEAAQQBCAEMARABFAEYARwBIAEkASgBLAEwATQBOAE8AUABRAFIAUwBUAFUAVgBXAFgAWQBaAFsAXABdAF4AXwBgAGEAYgBjAGQAZQBmAGcAaABpAGoAawBsAG0AbgBvAHAAcQByAHMAdQB1AHYAdwB4AHkAegB7AHwAfQB+AH8AgACBAIIAgwCEAIUAhgCHAIgAiQCKAIsAjACNAI4AjwCQAJEAkgCTAJQAlQCWAJcAmACZAJoAmwCcAJ0AngCfAKAAoQCiAKMApAClAKYApwCoAKkAqgCrAKwArQCuAK8AsACxALIAswC0ALUAtgC3ALgAuQC6ALsAvAC9AL4AvwC/AMAAwQDCAMMAxADFAMYAxwDIAMkAyR//uQxCQADJ2PA/gYAAL2MaD+BgABW05Uf1l4AFczlR/WXgAJAMqAywDMAM0AzgDPANAA0QDSANMA1ADVANYA1wDYANkA2gDbANwA3QDeAN8A4ADhAOIA4wDkAOUA5gDnAOgA6QDqAOsA7ADtAO4A7wDwAPEA8gDzAPQA9QD2APcA+AD5APoA+wD8AP0A/gD/AQABAQECAMQAMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEB//uQxCgAEHThR+w8AADqICj9loAAW2SVD7LwAFvkRQ+y8AAAABMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEB//uQxDIAFmjlQ+y8ABc2E1/9ZeABgRFUPsYAAFrkRQ+x4AAAEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEBMQExATEB" type="audio/mpeg">
+    </audio>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="stage1" class="stage active">
+        <p style="margin-bottom: 20px; font-size: 1.2em;">الجو ضلمة هنا.. ممكن تنوري النور؟</p>
+        <button class="switch-btn" onclick="nextStage(2)">💡</button>
+    </div>
+
+    <div id="stage2" class="stage">
+        <h1 class="big-text">🎉 Happy Birthday 🎉<br>JUDY</h1>
+        <p class="sub-text">كل سنة وانتي طيبة يا أجمل جودي في الدنيا! 💖</p>
+        <button class="next-btn" onclick="nextStage(3)" style="background: #d63384; border:none;">شوفي أمنيتي ليكي</button>
+    </div>
+
+    <div id="stage3" class="stage">
+        <div class="doctor-icon">🩺 🥼 💊</div>
+        <div style="display: inline-block;">
+            <h2 class="typewriter">والسنة الجاية نقولك يا دكتور..</h2>
+        </div>
+        <p style="margin-top: 20px; color: #aaa;">يارب تحققي كل اللي نفسك فيه وتكون سنة خير</p>
+        <button class="next-btn" onclick="nextStage(4)">جاهزة للرقص؟ 💃</button>
+    </div>
+
+    <div id="stage4" class="stage">
+        
+        <div class="cat-container">
+            <div class="cat-head">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+            </div>
+        </div>
+        
+        <h1>يلا نولعها! 🥳🔥</h1>
+        <p>اسمعي دي وارقصي 😉🎧</p>
+    </div>
+
+    <script>
+        function nextStage(stageNum) {
+            // إخفاء المراحل القديمة
+            document.querySelectorAll('.stage').forEach(el => {
+                if (el.id !== 'stage' + stageNum) {
+                    el.classList.remove('active');
+                    setTimeout(() => el.style.display = 'none', 500);
+                }
+            });
+
+            // إظهار المرحلة الجديدة
+            const activeStage = document.getElementById('stage' + stageNum);
+            activeStage.style.display = 'flex';
+            setTimeout(() => activeStage.classList.add('active'), 50);
+
+            if(stageNum === 2) {
+                fireConfetti();
+            }
+            if(stageNum === 3) {
+                const text = document.querySelector('.typewriter');
+                text.style.animation = 'none';
+                text.offsetHeight; 
+                text.style.animation = null; 
+            }
+            if(stageNum === 4) {
+                startDancers();
+                fireConfetti();
+                // تشغيل الموسيقى المدمجة
+                var audio = document.getElementById("birthday-song");
+                audio.volume = 0.7;
+                audio.play().catch(e => console.log("Audio error: " + e));
+            }
+        }
+
+        // --- كود الكونفيتي ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f'];
+
+        function fireConfetti() {
+            for(let i=0; i<150; i++) {
+                particles.push({
+                    x: window.innerWidth / 2,
+                    y: window.innerHeight / 2,
+                    vx: (Math.random() - 0.5) * 25,
+                    vy: (Math.random() - 0.5) * 25,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 5 + 2
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.2; 
+                p.size *= 0.96; 
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+                ctx.fill();
+                if(p.size < 0.5) particles.splice(index, 1);
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        // --- كود العناصر الراقصة ---
+        function startDancers() {
+            const emojis = ['😹', '😻', '🎵', '🎹', '👯', '🕺', '🎸', '😸'];
+            setInterval(() => {
+                const dancer = document.createElement('div');
+                dancer.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                dancer.classList.add('dancer-emoji');
+                dancer.style.left = Math.random() * 90 + 5 + '%'; 
+                dancer.style.animationDuration = (Math.random() * 2 + 3) + 's'; 
+                document.getElementById('stage4').appendChild(dancer);
+
+                setTimeout(() => { dancer.remove(); }, 5000);
+            }, 250); 
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
